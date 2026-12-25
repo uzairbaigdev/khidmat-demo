@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import SignOutButton from "@/components/auth/SignOutButton";
@@ -18,7 +18,7 @@ export default function DashboardShell({ name, roleLabel, title, description, ch
         <Container className="flex min-h-[4.5rem] items-center justify-between gap-4">
           <Link href="/" className="rounded-md text-lg font-extrabold tracking-[0.11em] text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">KHIDMAT<span className="text-brand-700">.</span></Link>
           <div className="flex items-center gap-3">
-            <span className="hidden rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 sm:inline">{name} <span className="mx-1 text-slate-300">·</span> {roleLabel}</span>
+            <span className="hidden rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 sm:inline">{name} <span className="mx-1 text-slate-300">Â·</span> {roleLabel}</span>
             <SignOutButton />
           </div>
         </Container>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Container from "@/components/ui/Container";
@@ -104,7 +104,7 @@ export default function Home() {
                 <h1 className="max-w-2xl text-[clamp(2.8rem,9vw,5.4rem)] font-extrabold leading-[0.98] tracking-[-0.065em] text-slate-950">Turning surplus food into <span className="text-brand-700">community care.</span></h1>
               </Reveal>
               <Reveal delay={0.16}>
-                <p className="mt-6 max-w-xl text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">KHIDMAT brings food donors, volunteers, and families in need together—so good food can reach the people who need it.</p>
+                <p className="mt-6 max-w-xl text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">KHIDMAT brings food donors, volunteers, and families in need togetherâ€”so good food can reach the people who need it.</p>
               </Reveal>
               <Reveal delay={0.22}>
                 <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">

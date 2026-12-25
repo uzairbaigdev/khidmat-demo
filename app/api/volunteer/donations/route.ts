@@ -74,7 +74,10 @@ export async function PATCH(request: Request) {
 
       const cityPattern = new RegExp(`^${escapeRegex(candidateDonation.location.city.trim())}$`, "i");
       const areaKey = candidateDonation.location.area.trim().toLocaleLowerCase();
-      const requests = await FamilyFoodRequest.find({ status: "approved", deliveryDonationId: null, deliveryAddress: { $type: "string", $ne: "" }, "location.city": cityPattern })
+      // Match pending requests as well so nearby families are not left out of
+      // pickup assignment. The atomic reservation prevents duplicate matches.
+      const matchableStatuses = ["pending", "reviewing", "approved"];
+      const requests = await FamilyFoodRequest.find({ status: { $in: matchableStatuses }, deliveryDonationId: null, deliveryAddress: { $type: "string", $ne: "" }, "location.city": cityPattern })
         .select("location.area location.city deliveryAddress contactPhone urgency createdAt").limit(100).lean();
       requests.sort((a, b) => {
         const areaDistance = Number(a.location.area.trim().toLocaleLowerCase() !== areaKey) - Number(b.location.area.trim().toLocaleLowerCase() !== areaKey);
@@ -86,13 +89,13 @@ export async function PATCH(request: Request) {
       let reservedRequest: (typeof requests)[number] | null = null;
       for (const request of requests) {
         const reservation = await FamilyFoodRequest.findOneAndUpdate(
-          { _id: request._id, status: "approved", deliveryDonationId: null, deliveryAddress: { $type: "string", $ne: "" } },
-          { $set: { deliveryDonationId: new Types.ObjectId(donationId) } },
+          { _id: request._id, status: { $in: matchableStatuses }, deliveryDonationId: null, deliveryAddress: { $type: "string", $ne: "" } },
+          { $set: { deliveryDonationId: new Types.ObjectId(donationId), status: "approved" } },
           { new: true },
         ).lean();
         if (reservation) { reservedRequest = reservation; break; }
       }
-      if (!reservedRequest) return NextResponse.json({ error: "There is no approved family delivery request in this city yet. Ask KHIDMAT to approve a nearby request, then try again." }, { status: 409 });
+      if (!reservedRequest) return NextResponse.json({ error: "There is no unassigned family delivery request with an address in this city yet. Check that the family request includes a delivery address." }, { status: 409 });
 
       let donation;
       try {

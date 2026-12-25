@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Container from "@/components/ui/Container";
 import Card from "@/components/ui/Card";
@@ -32,41 +33,53 @@ const steps = [
   { number: "04", title: "Status is updated", text: "The delivery is marked complete so everyone can follow its progress." },
 ];
 
+const communityPhotos = [
+  {
+    src: "https://images.unsplash.com/photo-1593113616828-6f22bca04804?auto=format&fit=crop&w=1200&q=82",
+    alt: "Volunteers packing food donations for community distribution",
+    title: "Food donors",
+    caption: "Surplus food, shared with care",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1755599629285-91cc09a185c7?auto=format&fit=crop&w=1200&q=82",
+    alt: "Volunteers stacking boxes of food ready for distribution",
+    title: "Volunteers",
+    caption: "A helping hand, right on time",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=82",
+    alt: "Community members receiving practical food support",
+    title: "Families",
+    caption: "Support that reaches home",
+  },
+];
+
 function ArrowIcon() {
   return <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h12M10 4l6 6-6 6" /></svg>;
 }
 
 function HeroIllustration() {
   return (
-    <div className="relative mx-auto min-h-[390px] w-full max-w-[510px] overflow-hidden rounded-[2rem] border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-amber-50 sm:min-h-[460px]">
-      <div className="absolute inset-0 opacity-40" aria-hidden="true" style={{ backgroundImage: "radial-gradient(#8fc9a4 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
-      <div className="absolute left-1/2 top-1/2 grid size-52 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-brand-200 bg-white/80 shadow-[0_24px_70px_rgba(20,107,61,0.14)] sm:size-60">
-        <div className="grid size-40 place-items-center rounded-full border-[10px] border-brand-50 bg-gradient-to-br from-amber-50 to-white shadow-inner sm:size-48">
-          <svg viewBox="0 0 96 96" className="size-20 text-brand-700 sm:size-24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M18 49h60l-6 24H24l-6-24Z" fill="#d8f2e1" />
-            <path d="M27 45c2-10 10-15 21-15s19 5 21 15" />
-            <path d="M48 29c0-8 5-13 12-16M46 31c-6-5-12-5-17-2" />
-            <path d="M33 56h30M38 64h20" />
-          </svg>
-        </div>
-      </div>
+    <div className="relative mx-auto min-h-[390px] w-full max-w-[510px] overflow-hidden rounded-[2rem] border border-brand-100 bg-slate-200 shadow-xl shadow-brand-900/10 sm:min-h-[460px]">
+      <Image src={communityPhotos[1].src} alt="Volunteers preparing food donations for community delivery" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-slate-950/5 to-slate-950/10" aria-hidden="true" />
 
-      <div className="absolute left-3 top-5 flex items-center gap-2.5 rounded-2xl border border-white bg-white/95 p-3 shadow-lg sm:left-6 sm:top-7 sm:p-3.5">
+      <div className="absolute left-3 top-5 flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/95 p-3 shadow-lg backdrop-blur sm:left-6 sm:top-7 sm:p-3.5">
         <span className="grid size-9 place-items-center rounded-xl bg-brand-50 text-brand-700"><svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16l-1.3 6H5.3L4 12Z" /><path d="M7 9c1-2 3-3 5-2s3 1 5 0" /></svg></span>
         <span><span className="block text-xs font-bold text-slate-900 sm:text-sm">Donor</span><span className="block text-[10px] text-slate-600 sm:text-xs">Shares surplus food</span></span>
       </div>
 
-      <div className="absolute right-3 top-[42%] flex items-center gap-2.5 rounded-2xl border border-white bg-white/95 p-3 shadow-lg sm:right-6 sm:p-3.5">
+      <div className="absolute right-3 top-[42%] flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/95 p-3 shadow-lg backdrop-blur sm:right-6 sm:p-3.5">
         <span className="grid size-9 place-items-center rounded-xl bg-amber-50 text-amber-700"><svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z" /><path d="m9 12 2 2 4-4" /></svg></span>
         <span><span className="block text-xs font-bold text-slate-900 sm:text-sm">Volunteer</span><span className="block text-[10px] text-slate-600 sm:text-xs">Collects and delivers</span></span>
       </div>
 
-      <div className="absolute bottom-5 left-5 flex items-center gap-2.5 rounded-2xl border border-white bg-white/95 p-3 shadow-lg sm:bottom-7 sm:left-8 sm:p-3.5">
+      <div className="absolute bottom-5 left-5 flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/95 p-3 shadow-lg backdrop-blur sm:bottom-7 sm:left-8 sm:p-3.5">
         <span className="grid size-9 place-items-center rounded-xl bg-rose-50 text-rose-700"><svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 11a3 3 0 1 0 0-6M18 14a5 5 0 0 1 3 4.6V20" /></svg></span>
         <span><span className="block text-xs font-bold text-slate-900 sm:text-sm">Family</span><span className="block text-[10px] text-slate-600 sm:text-xs">Receives support</span></span>
       </div>
 
-      <div className="absolute left-1/2 top-6 -translate-x-1/2 rounded-full border border-brand-100 bg-white/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-800 shadow-sm sm:top-8 sm:text-[11px]">A community connection</div>
+      <div className="absolute bottom-5 right-5 rounded-full border border-white/70 bg-white/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-800 shadow-sm backdrop-blur sm:bottom-7 sm:right-7 sm:text-[11px]">A community connection</div>
     </div>
   );
 }
@@ -118,13 +131,19 @@ export default function Home() {
             </Reveal>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {roles.map((role, index) => <Reveal key={role.title} delay={index * 0.08}>
-                <Card interactive className="h-full">
+                <Card interactive className="h-full overflow-hidden p-0">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-brand-50">
+                    <Image src={communityPhotos[index].src} alt={communityPhotos[index].alt} fill sizes="(max-width: 768px) 100vw, 33vw" loading="lazy" className="object-cover transition duration-500 hover:scale-[1.04]" />
+                    <span className="absolute bottom-3 left-3 rounded-full border border-white/60 bg-white/95 px-3 py-1 text-xs font-semibold text-brand-800 shadow-sm">{communityPhotos[index].caption}</span>
+                  </div>
+                  <div className="p-5 sm:p-6">
                   <div className="flex items-start justify-between gap-3">
                     <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-700"><svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{role.icon}</svg></span>
                     <span className="font-mono text-xs font-semibold tracking-widest text-slate-400">{role.number}</span>
                   </div>
                   <h3 className="mt-5 text-xl font-bold text-slate-950">{role.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{role.description}</p>
+                  </div>
                 </Card>
               </Reveal>)}
             </div>
@@ -143,14 +162,38 @@ export default function Home() {
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((step, index) => <li key={step.number} className="h-full">
                 <Reveal delay={index * 0.06} className="h-full">
-                  <div className="relative h-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <div className="relative h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-brand-50">
+                      <Image src={communityPhotos[index % 3].src} alt={communityPhotos[index % 3].alt} fill sizes="(max-width: 1024px) 100vw, 25vw" loading="lazy" className="object-cover transition duration-500 hover:scale-[1.04]" />
+                    </div>
+                    <div className="p-5">
                     <p className="font-mono text-sm font-bold text-brand-700">{step.number}</p>
                     <h3 className="mt-4 text-lg font-bold text-slate-950">{step.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{step.text}</p>
+                    </div>
                   </div>
                 </Reveal>
               </li>)}
             </ol>
+          </Container>
+        </section>
+
+        <section className="border-y border-brand-100 bg-brand-50/60 py-16 sm:py-20 lg:py-24">
+          <Container className="grid items-center gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
+            <Reveal>
+              <div className="max-w-xl">
+                <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-700">Our mission</p>
+                <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Good food should find its way to people.</h2>
+                <p className="mt-4 text-base leading-7 text-slate-600">KHIDMAT brings neighbours together around a practical idea: make it easier to share surplus food, coordinate a safe pickup, and get support to families with dignity.</p>
+                <Link href="#how-it-works" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-700 px-4 text-sm font-bold text-white transition hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">See how support moves <ArrowIcon /></Link>
+              </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <figure className="group relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-white bg-brand-100 shadow-xl shadow-brand-900/10">
+                <Image src={communityPhotos[0].src} alt="Community volunteers working together to pack food for families" fill sizes="(max-width: 1024px) 100vw, 55vw" loading="lazy" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/75 to-transparent px-5 pb-5 pt-16 text-sm font-semibold text-white sm:px-7 sm:pb-7">A community effort, made easier to coordinate.</figcaption>
+              </figure>
+            </Reveal>
           </Container>
         </section>
 
